@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zásady ochrany osobních údajů — Demo TODO</title>
+<style>html,body{margin:0;padding:0}</style>
+</head>
+<body>
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --ink: #1a1d29;
+    --ink-soft: #4a4f60;
+    --ink-faint: #7b8194;
+    --line: #e6e8ef;
+    --accent: #5b5bd6;
+    --accent-soft: #eef0fd;
+    --good: #0f9d76;
+    --maxw: 46rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1016;
+      --surface: #161923;
+      --ink: #eceef5;
+      --ink-soft: #b3b8c6;
+      --ink-faint: #7e849a;
+      --line: #262a38;
+      --accent: #9a9af0;
+      --accent-soft: #1c1f34;
+      --good: #35c99a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1016;
+    --surface: #161923;
+    --ink: #eceef5;
+    --ink-soft: #b3b8c6;
+    --ink-faint: #7e849a;
+    --line: #262a38;
+    --accent: #9a9af0;
+    --accent-soft: #1c1f34;
+    --good: #35c99a;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --ink: #1a1d29;
+    --ink-soft: #4a4f60;
+    --ink-faint: #7b8194;
+    --line: #e6e8ef;
+    --accent: #5b5bd6;
+    --accent-soft: #eef0fd;
+    --good: #0f9d76;
+  }
+
+  * { box-sizing: border-box; }
+
+  .pp-root {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: clamp(1.5rem, 5vw, 4rem) 1.25rem 5rem;
+  }
+
+  .pp-wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+
+  .pp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+  }
+  .pp-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--good); }
+
+  .pp-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 1.4rem 0 0.5rem;
+  }
+  .pp-app { color: var(--accent); }
+
+  .pp-updated {
+    color: var(--ink-faint);
+    font-size: 0.92rem;
+    margin: 0 0 2.5rem;
+  }
+
+  .pp-lede {
+    font-size: 1.18rem;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--accent);
+    padding-left: 1.1rem;
+    margin: 0 0 2.75rem;
+    text-wrap: pretty;
+  }
+
+  .pp-section { margin-bottom: 2.5rem; }
+
+  .pp-h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin: 0 0 0.85rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .pp-h2::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.55rem; height: 0.55rem;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: translateY(-0.05em);
+  }
+
+  .pp-section p { margin: 0 0 1rem; color: var(--ink-soft); }
+  .pp-section p:last-child { margin-bottom: 0; }
+  .pp-section strong { color: var(--ink); font-weight: 650; }
+
+  .pp-highlight {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    margin-bottom: 2.75rem;
+  }
+  .pp-highlight .mark {
+    flex: 0 0 auto;
+    width: 2.4rem; height: 2.4rem;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid; place-items: center;
+    font-size: 1.2rem;
+  }
+  .pp-highlight .body h3 {
+    margin: 0.15rem 0 0.3rem;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .pp-highlight .body p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+
+  .pp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .pp-list li {
+    position: relative;
+    padding-left: 1.7rem;
+    color: var(--ink-soft);
+  }
+  .pp-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0; top: 0;
+    color: var(--good);
+    font-weight: 700;
+  }
+
+  .pp-contact a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .pp-contact a:hover { border-color: var(--accent); }
+  .pp-root a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .pp-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.5rem 0;
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .pp-divider::before, .pp-divider::after {
+    content: ""; height: 1px; background: var(--line); flex: 1;
+  }
+
+  .pp-foot {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+  }
+</style>
+
+<div class="pp-root">
+  <div class="pp-wrap">
+
+    <div class="pp-badge"><span></span>Ochrana soukromí · Privacy</div>
+    <h1 class="pp-title">Zásady ochrany osobních údajů <span class="pp-app">Demo&nbsp;TODO</span></h1>
+    <p class="pp-updated">Poslední aktualizace: 16. července 2026</p>
+
+    <div class="pp-highlight">
+      <div class="mark">🔒</div>
+      <div class="body">
+        <h3>Ve zkratce: neshromažďujeme o vás vůbec nic.</h3>
+        <p>Všechny vaše úkoly zůstávají výhradně ve vašem telefonu. Aplikace nepoužívá žádné servery, cloud, analytiku ani reklamu a funguje kompletně offline.</p>
+      </div>
+    </div>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Jaká data shromažďujeme</h2>
+      <p><strong>Žádná.</strong> Aplikace neshromažďuje, nepřenáší ani nesdílí žádné osobní údaje. Konkrétně to znamená:</p>
+      <ul class="pp-list">
+        <li>Úkoly, které vytvoříte, se ukládají <strong>výhradně lokálně ve vašem zařízení</strong> a nikdy ho neopouštějí.</li>
+        <li>Aplikace nepoužívá žádné servery, cloudové úložiště ani externí databáze.</li>
+        <li>Neobsahuje žádnou analytiku, sledování, reklamu ani nástroje třetích stran.</li>
+        <li>Nepožaduje přístup ke kontaktům, poloze, fotoaparátu ani jiným citlivým oprávněním.</li>
+      </ul>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Sdílení s třetími stranami</h2>
+      <p>Aplikace nesdílí žádná data s třetími stranami, protože žádná data neshromažďuje.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Smazání dat</h2>
+      <p>Svá data můžete kdykoli odstranit smazáním jednotlivých úkolů přímo v aplikaci, nebo odinstalováním aplikace — tím se veškerá lokálně uložená data trvale odstraní z vašeho zařízení.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Děti</h2>
+      <p>Aplikace je bezpečná pro všechny věkové kategorie a neshromažďuje data o žádných uživatelích, včetně dětí.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Změny těchto zásad</h2>
+      <p>Tyto zásady můžeme příležitostně aktualizovat. Aktuální verze je vždy dostupná na této stránce.</p>
+    </section>
+
+    <section class="pp-section pp-contact">
+      <h2 class="pp-h2">Kontakt</h2>
+      <p>V případě dotazů ohledně ochrany soukromí nás kontaktujte na <a href="mailto:skrivacek@doctrina.cz">skrivacek@doctrina.cz</a>.</p>
+    </section>
+
+    <div class="pp-divider">English version</div>
+
+    <h2 class="pp-title" style="font-size: clamp(1.6rem, 5vw, 2.2rem);">Privacy Policy — <span class="pp-app">Demo&nbsp;TODO</span></h2>
+    <p class="pp-updated">Last updated: July 16, 2026</p>
+
+    <div class="pp-highlight">
+      <div class="mark">🔒</div>
+      <div class="body">
+        <h3>In short: we collect nothing about you.</h3>
+        <p>All your tasks stay exclusively on your phone. The app uses no servers, cloud, analytics, or advertising, and works fully offline.</p>
+      </div>
+    </div>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">What data we collect</h2>
+      <p><strong>None.</strong> The app does not collect, transmit, or share any personal data:</p>
+      <ul class="pp-list">
+        <li>Tasks you create are stored <strong>exclusively on your local device</strong> and never leave it.</li>
+        <li>The app uses no servers, cloud storage, or external databases.</li>
+        <li>It contains no analytics, tracking, advertising, or third-party tools.</li>
+        <li>It requests no access to contacts, location, camera, or other sensitive permissions.</li>
+      </ul>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Third-party sharing</h2>
+      <p>The app shares no data with third parties because it collects no data.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Data deletion</h2>
+      <p>You can delete your data at any time by removing individual tasks in the app, or by uninstalling the app — this permanently removes all locally stored data from your device.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2 class="pp-h2">Children</h2>
+      <p>The app is safe for all ages and collects no data about any users, including children.</p>
+    </section>
+
+    <section class="pp-section pp-contact">
+      <h2 class="pp-h2">Contact</h2>
+      <p>For privacy questions, contact us at <a href="mailto:skrivacek@doctrina.cz">skrivacek@doctrina.cz</a>.</p>
+    </section>
+
+    <p class="pp-foot">Demo TODO · Doctrina — demo aplikace pro vyzkoušení publikačního procesu.</p>
+
+  </div>
+</div>
+
+</body>
+</html>
